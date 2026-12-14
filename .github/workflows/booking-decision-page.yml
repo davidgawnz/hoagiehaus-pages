@@ -1,5 +1,6 @@
-# Publishes booking-decision/index.html to GitHub Pages. The confirm page is at
+# Publishes the static pages to GitHub Pages:
 # https://davidgawnz.github.io/hoagiehaus-pages/booking-decision/
+# https://davidgawnz.github.io/hoagiehaus-pages/rewards/truck/
 #
 # The repository must allow Pages from GitHub Actions (Settings → Pages → Source:
 # GitHub Actions).
@@ -35,8 +36,9 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/booking-decision
+          mkdir -p _site/booking-decision _site/rewards/truck
           cp booking-decision/index.html _site/booking-decision/index.html
+          cp rewards/truck/index.html _site/rewards/truck/index.html
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
