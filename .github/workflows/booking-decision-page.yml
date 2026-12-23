@@ -5,6 +5,10 @@
 #
 # The repository must allow Pages from GitHub Actions (Settings → Pages → Source:
 # GitHub Actions).
+#
+# Upload and deploy run in separate jobs. deploy-pages lists the github-pages
+# artifact once and fails if that listing is still empty, which can happen when
+# deploy starts in the same job immediately after upload.
 
 name: Booking decision page
 
@@ -23,11 +27,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,6 +48,13 @@ jobs:
         with:
           path: _site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
