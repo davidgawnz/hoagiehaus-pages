@@ -1,4 +1,5 @@
 # Publishes the static pages to GitHub Pages:
+# https://davidgawnz.github.io/hoagiehaus-pages/app/
 # https://davidgawnz.github.io/hoagiehaus-pages/booking-decision/
 # https://davidgawnz.github.io/hoagiehaus-pages/rewards/truck/
 #
@@ -36,7 +37,8 @@ jobs:
 
       - name: Assemble site
         run: |
-          mkdir -p _site/booking-decision _site/rewards/truck
+          mkdir -p _site/app _site/booking-decision _site/rewards/truck
+          cp app/index.html _site/app/index.html
           cp booking-decision/index.html _site/booking-decision/index.html
           cp rewards/truck/index.html _site/rewards/truck/index.html
 
