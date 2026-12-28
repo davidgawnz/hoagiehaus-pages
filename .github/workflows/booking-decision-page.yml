@@ -41,7 +41,7 @@ jobs:
           mkdir -p _site/app _site/booking-decision _site/rewards/truck
           cp app/index.html _site/app/index.html
           cp booking-decision/index.html _site/booking-decision/index.html
-          cp rewards/truck/index.html _site/rewards/truck/index.html
+          cp -R rewards/truck/. _site/rewards/truck/
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

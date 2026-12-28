@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <title>Claim Hoagie Haus Rewards</title>
 <style>
   body { margin: 0; background: #F3F4F8; color: #0B1A3D; font-family: Arial, sans-serif; }
@@ -36,18 +36,22 @@
   a.primary:link, a.primary:visited { color: #fff; }
   a.store:link, a.store:visited { color: #00205B; }
   a.button:focus { outline: 3px solid #00205B; outline-offset: 3px; }
+  a.button.highlight { outline: 3px solid #BF0D3E; outline-offset: 3px; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header>Hoagie Haus</header>
 <main>
 <h1>Claim Rewards points</h1>
-<p>You scanned the Hoagie Haus sticker. Open the app to claim points for today’s purchase with your receipt.</p>
+<p>You scanned the Hoagie Haus sticker. Download the app, or open it if you already have it, to claim points for today’s purchase with your receipt.</p>
 <p>Points can be claimed the same day as the purchase only, until midnight Central time.</p>
-<a class="button primary" href="hoagiehaus://rewards/claim">Open in the Hoagie Haus app</a>
-<h2>Don’t have the app?</h2>
-<a class="button store" href="https://apps.apple.com/us/app/hoagie-haus-app/id6839040270">Download on the App Store</a>
-<a class="button store" href="https://play.google.com/store/apps/details?id=com.hoagiehaus.app">Get it on Google Play</a>
+<a class="button primary" id="download-app-store" href="https://apps.apple.com/us/app/hoagie-haus-app/id6839040270">Download on the App Store</a>
+<a class="button primary" id="download-google-play" href="https://play.google.com/store/apps/details?id=com.hoagiehaus.app">Get it on Google Play</a>
+<p id="ios-store-fallback" hidden>The Hoagie Haus app didn’t open. Download it from the App Store to claim your points.</p>
+<h2 id="already-have-app">Already have the app?</h2>
+<a class="button store" id="open-in-app" href="hoagiehaus://rewards/claim">Open in the Hoagie Haus app</a>
 </main>
+<script src="truck.js"></script>
 </body>
 </html>
